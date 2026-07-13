@@ -81,9 +81,9 @@ AegisFlow utilizes a hybrid, tiered architecture that connects corporate employe
 To ensure speed, extreme reliability, and offline/on-premise deployment capability, AegisFlow avoids dependency on public cloud SaaS and uses standard, highly-portable open-source components.
 
 * **Backend & Triage Processing:**
-  - **Language:** Python (3.12+) or Node.js. Python is highly recommended for NLP/ML pipelines and ease of integration with security analysis libraries.
+  - **Language:** Python (3.12+) or Node.js (v22+). Complete, fully functional implementations of both languages have been developed and verified in this codebase.
   - **Framework:** FastAPI (Python) or Express (Node.js) for high-performance, low-latency API handling.
-  - **Machine Learning / NLP:** Hugging Face `transformers` (using small, quantized on-premise models like `distilbert-base-uncased` for classification and translation) or spaCy for local, low-latency processing without external internet access.
+  - **Machine Learning / NLP:** Hugging Face `transformers` (using small, quantized on-premise models like `distilbert-base-uncased` for classification and translation) or spaCy for local, low-latency processing without external internet access. For zero-dependency offline simulation, custom high-performance vector-similarity logic is provided natively in both languages.
 * **Storage & Sync Engine:**
   - **Main Database:** PostgreSQL (with TimescaleDB extension for time-series log analysis) deployed in high-availability intranet clusters.
   - **Local/Edge Buffering:** SQLite (lightweight, zero-administration, perfect for local machine agents and offline LAN sync nodes).

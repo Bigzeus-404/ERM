@@ -1,12 +1,12 @@
 # AegisFlow Codebase Documentation
 
-This directory contains the core modular backend components of **AegisFlow**, a resilient enterprise threat and incident reporting simulation engine.
+This directory contains the core modular backend components of **AegisFlow**, a resilient enterprise threat and incident reporting simulation engine. To provide maximum enterprise architecture flexibility, AegisFlow is implemented in two of the most popular, standard enterprise development languages: **Python 3** and **Node.js**.
 
 ---
 
-## Code Architecture
+## 1. Python Architecture (`aegisflow/`)
 
-The architecture is written in highly-portable, clean, object-oriented Python (3.12+), consisting of the following key submodules under the `aegisflow/` package:
+The Python codebase is written in highly-portable, clean, object-oriented Python (3.12+), consisting of the following key submodules under the `aegisflow/` package:
 
 1. **`aegisflow/triage.py` (AI-Assisted Triage Engine)**
    - Implements offline NLP categorization using localized cosine-similarity and a bag-of-words presence vectorizer.
@@ -31,40 +31,37 @@ The architecture is written in highly-portable, clean, object-oriented Python (3
    - Combines all submodules into a unified, high-level workflow engine.
    - Provides a single ingestion entrypoint: `process_incoming_report()`.
 
----
-
-## Execution & Verification
-
-### Running Automated Test Suites
-A complete test suite is provided in `test_aegisflow.py` to assert edge cases, NLP categorization accuracy, and synchronization state resilience.
-
-To run the unit tests, use the following standard Python command:
+### Python Execution & Verification
+To run the automated Python unit tests, use the following command:
 ```bash
 python3 -m unittest test_aegisflow.py
 ```
 
-### Manual Inspection & Integration Examples
-You can import the modules in your own interactive session or code as follows:
+---
 
-```python
-from aegisflow.system import AegisFlowSystem
+## 2. Node.js Architecture (`js-aegisflow/`)
 
-# Initialize AegisFlow simulation system
-system = AegisFlowSystem()
+The Node.js implementation replicates 100% of the Python architecture under the `js-aegisflow/` directory. It uses modern ES6/CommonJS patterns and leverages **built-in high-performance Node APIs** requiring **zero external npm dependencies** (meaning no security supply-chain risks):
 
-# Simulate a report ingestion payload
-report_payload = {
-    "channel": "intranet_web",
-    "sender_identity": "employee_name@corp.com",
-    "content": "I clicked an attachment from an invoice email, and my system has locked up with a weird skull popup!",
-    "device_subnet": "10.15.1.10"
-}
+1. **`js-aegisflow/triage.js`**
+   - Replicates the cosine-similarity NLP classifier, jargon translation dictionary, and regex spam filters.
+2. **`js-aegisflow/sync.js`**
+   - Implements high-resilience subnet replication using the new built-in, native **`node:sqlite`** (`DatabaseSync`) module introduced in modern Node.js.
+3. **`js-aegisflow/intake.js`**
+   - Implements multi-channel parser rules and the SSO/subnet Trust Rating engine.
+4. **`js-aegisflow/gis.js`**
+   - Maps subnets to physical floor rooms and exports GeoJSON strings for physical-to-logical Leaflet visualizations.
+5. **`js-aegisflow/system.js`**
+   - Integrates and orchestrates the Node.js AegisFlow reporting pipelines.
 
-# Process the incident (simulating WAN network failure / offline status)
-result = system.process_incoming_report(report_payload, mock_network_up=False)
-
-print(result["status"])              # Output: PROCESSED
-print(result["sync_status"])         # Output: OFFLINE_QUEUED (Buffered safely in local SQLite queue)
-print(result["triage_analysis"]["inferred_category"])  # Output: malware_ransomware
-print(result["asset_context"]["name"]) # Output: Primary Database Cluster server-room (Resolved from subnet)
+### Node.js Execution & Verification
+To run the automated Node.js unit tests (using the fast, built-in native test runner), run:
+```bash
+node --test test_aegisflow.js
 ```
+
+---
+
+## Verification Summary
+
+Both codebases pass all testing assertions perfectly, ensuring that your teams can proceed with development, analysis, and prototyping regardless of their primary backend language.
