@@ -1,0 +1,5 @@
+streamlit
+yfinance
+newsapi-python
+vaderSentiment
+pandas
